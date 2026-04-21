@@ -1,0 +1,282 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.ff-header {
+  position: relative;
+  padding: 2.5rem 1.5rem 1.5rem;
+  text-align: center;
+  border-radius: var(--border-radius-lg);
+  margin-bottom: 1.5rem;
+  border: 0.5px solid #e24b4a55;
+  overflow: hidden;
+  min-height: 150px;
+}
+.ff-bg {
+  position: absolute; top:0; left:0; right:0; bottom:0;
+  background-size: cover; background-position: center;
+  opacity: 0.55;
+}
+.ff-overlay {
+  position: absolute; top:0; left:0; right:0; bottom:0;
+  background: linear-gradient(180deg, rgba(10,0,0,0.35) 0%, rgba(26,0,0,0.72) 100%);
+}
+.ff-header-content { position: relative; z-index: 2; }
+.ff-logo { font-size: 26px; font-weight: 500; color: #ff5555; letter-spacing: 3px; }
+.ff-subtitle { font-size: 13px; color: #ddd; margin-top: 4px; }
+.lang-bar { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+.lang-btn {
+  padding: 5px 14px; border-radius: 99px;
+  border: 0.5px solid #ffffff44;
+  background: rgba(0,0,0,0.45); color: #ccc;
+  font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s;
+}
+.lang-btn.active { background: #e24b4a; color: #fff; border-color: #e24b4a; }
+.lang-btn:hover:not(.active) { background: rgba(255,255,255,0.15); color: #fff; }
+.tabs { display: flex; gap: 6px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.tab-btn {
+  flex: 1; min-width: 70px; padding: 9px 6px;
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-secondary);
+  background: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; text-align: center;
+}
+.tab-btn.active { background: #e24b4a; color: #fff; border-color: #e24b4a; }
+.tab-btn:hover:not(.active) { background: var(--color-background-primary); color: var(--color-text-primary); }
+.section { display: none; }
+.section.active { display: block; }
+.region-bar { display: flex; gap: 6px; margin-bottom: 1.1rem; flex-wrap: wrap; }
+.region-btn {
+  flex: 1; min-width: 100px; padding: 8px 10px;
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-secondary);
+  background: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s; text-align: center;
+}
+.region-btn.active { background: #0f3460; color: #fff; border-color: #0f3460; }
+.region-btn:hover:not(.active) { background: var(--color-background-primary); color: var(--color-text-primary); }
+.send-box {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem; margin-bottom: 1rem;
+}
+.send-box label { font-size: 13px; color: var(--color-text-secondary); display: block; margin-bottom: 6px; }
+.input-row { display: flex; gap: 8px; }
+.input-row input { flex: 1; font-size: 14px; }
+.btn-send { padding: 0 16px; background: #e24b4a; color: #fff; border: none; border-radius: var(--border-radius-md); font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.btn-send:hover { background: #c73d3c; }
+.pass-input { margin-top: 8px; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 11px; font-weight: 500; margin-bottom: 10px; }
+.badge-pvp { background: #fcebeb; color: #a32d2d; }
+.badge-comp { background: #e6f1fb; color: #185fa5; }
+.badge-vv2 { background: #faeeda; color: #854f0b; }
+.rooms-list { display: flex; flex-direction: column; gap: 8px; }
+.room-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.room-id { font-size: 15px; font-weight: 500; color: var(--color-text-primary); font-family: var(--font-mono); }
+.room-pass { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.room-region-tag { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--color-background-secondary); color: var(--color-text-secondary); white-space: nowrap; margin-top: 3px; display: inline-block; }
+.room-time { font-size: 12px; color: var(--color-text-tertiary); text-align: right; white-space: nowrap; }
+.room-left { flex: 1; min-width: 0; }
+.empty-state { text-align: center; padding: 2rem; color: var(--color-text-tertiary); font-size: 14px; }
+.support-box { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-top: 1.5rem; display: flex; align-items: center; gap: 16px; }
+.support-icon { width: 44px; height: 44px; border-radius: 50%; background: #eaf3de; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.support-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+.support-text { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.support-number { font-size: 16px; font-weight: 500; color: #3b6d11; margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+.call-btn { font-size: 11px; padding: 3px 10px; border-radius: 99px; border: 0.5px solid #3b6d11; background: #eaf3de; color: #3b6d11; cursor: pointer; font-weight: 500; text-decoration: none; }
+.call-btn:hover { background: #c0dd97; }
+.del-btn { background: none; border: none; color: var(--color-text-tertiary); cursor: pointer; font-size: 16px; padding: 4px 6px; border-radius: 4px; flex-shrink: 0; }
+.del-btn:hover { color: #e24b4a; background: #fcebeb; }
+.section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.region-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; display: block; }
+</style>
+
+<h2 class="sr-only">Free Fire Salas - PVP, Competitivo y VV2</h2>
+
+<div class="ff-header">
+  <div class="ff-bg" id="ff-bg"></div>
+  <div class="ff-overlay"></div>
+  <div class="ff-header-content">
+    <div class="ff-logo">&#9876; Free Fire Salas &#10052;</div>
+    <div class="ff-subtitle" id="hdr-sub">Plataforma de salas personalizadas</div>
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('es',event)">&#127466;&#127480; Español</button>
+      <button class="lang-btn" onclick="setLang('en',event)">&#127468;&#127463; English</button>
+      <button class="lang-btn" onclick="setLang('pt',event)">&#127463;&#127479; Português</button>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" id="tab-pvp" onclick="switchTab('pvp',event)">&#9889; PVP</button>
+  <button class="tab-btn" id="tab-comp" onclick="switchTab('comp',event)">&#127942; <span id="tab-comp-label">Competitivo</span></button>
+  <button class="tab-btn" id="tab-vv2" onclick="switchTab('vv2',event)">&#128293; VV2</button>
+</div>
+
+<div id="pvp" class="section active">
+  <div class="send-box">
+    <span class="badge badge-pvp">PVP</span>
+    <label id="lbl-pvp-id">ID de sala</label>
+    <div class="input-row">
+      <input type="text" id="pvp-id" placeholder="Ej: 123456789" maxlength="20" />
+      <button class="btn-send" onclick="addRoom('pvp')" id="btn-pvp">Enviar</button>
+    </div>
+    <div class="pass-input">
+      <label id="lbl-pvp-pass" style="margin-top:10px;">Contraseña (opcional)</label>
+      <input type="text" id="pvp-pass" placeholder="Contraseña de la sala" maxlength="20" />
+    </div>
+    <div class="pass-input">
+      <span class="region-label" id="lbl-pvp-region">Selecciona tu región:</span>
+      <div class="region-bar" id="pvp-regions"></div>
+    </div>
+  </div>
+  <div class="section-title" id="lbl-active-pvp">Salas activas</div>
+  <div id="pvp-list" class="rooms-list"></div>
+</div>
+
+<div id="comp" class="section">
+  <div class="send-box">
+    <span class="badge badge-comp" id="badge-comp">Competitivo</span>
+    <label id="lbl-comp-id">ID de sala</label>
+    <div class="input-row">
+      <input type="text" id="comp-id" placeholder="Ej: 987654321" maxlength="20" />
+      <button class="btn-send" onclick="addRoom('comp')" id="btn-comp">Enviar</button>
+    </div>
+    <div class="pass-input">
+      <label id="lbl-comp-pass" style="margin-top:10px;">Contraseña (opcional)</label>
+      <input type="text" id="comp-pass" placeholder="Contraseña de la sala" maxlength="20" />
+    </div>
+    <div class="pass-input">
+      <span class="region-label" id="lbl-comp-region">Selecciona tu región:</span>
+      <div class="region-bar" id="comp-regions"></div>
+    </div>
+  </div>
+  <div class="section-title" id="lbl-active-comp">Salas activas</div>
+  <div id="comp-list" class="rooms-list"></div>
+</div>
+
+<div id="vv2" class="section">
+  <div class="send-box">
+    <span class="badge badge-vv2">VV2</span>
+    <label id="lbl-vv2-id">ID de sala</label>
+    <div class="input-row">
+      <input type="text" id="vv2-id" placeholder="Ej: 456789123" maxlength="20" />
+      <button class="btn-send" onclick="addRoom('vv2')" id="btn-vv2">Enviar</button>
+    </div>
+    <div class="pass-input">
+      <label id="lbl-vv2-pass" style="margin-top:10px;">Contraseña (opcional)</label>
+      <input type="text" id="vv2-pass" placeholder="Contraseña de la sala" maxlength="20" />
+    </div>
+    <div class="pass-input">
+      <span class="region-label" id="lbl-vv2-region">Selecciona tu región:</span>
+      <div class="region-bar" id="vv2-regions"></div>
+    </div>
+  </div>
+  <div class="section-title" id="lbl-active-vv2">Salas activas</div>
+  <div id="vv2-list" class="rooms-list"></div>
+</div>
+
+<div class="support-box">
+  <div class="support-icon">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3b6d11" stroke-width="2">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 010 2.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.06 6.06l1.27-.63a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 15.92z"/>
+    </svg>
+  </div>
+  <div>
+    <div class="support-title" id="sup-title">Soporte técnico</div>
+    <div class="support-text" id="sup-text">Si la página falla, contacta al administrador:</div>
+    <div class="support-number">
+      +39 344 701 2020
+      <a class="call-btn" href="tel:+393447012020" id="sup-call">Llamar</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const REGIONS = {
+  es: [{key:'br',flag:'🇧🇷',label:'Brasil'},{key:'us',flag:'🇺🇸',label:'EE.UU.'},{key:'na',flag:'🌎',label:'Norte América'},{key:'sa',flag:'🌎',label:'Sur América'}],
+  en: [{key:'br',flag:'🇧🇷',label:'Brazil'},{key:'us',flag:'🇺🇸',label:'USA'},{key:'na',flag:'🌎',label:'North America'},{key:'sa',flag:'🌎',label:'South America'}],
+  pt: [{key:'br',flag:'🇧🇷',label:'Brasil'},{key:'us',flag:'🇺🇸',label:'EUA'},{key:'na',flag:'🌎',label:'América do Norte'},{key:'sa',flag:'🌎',label:'América do Sul'}]
+};
+const T = {
+  es:{sub:"Plataforma de salas personalizadas",compTab:"Competitivo",compBadge:"Competitivo",roomId:"ID de sala",pass:"Contraseña (opcional)",send:"Enviar",active:"Salas activas",empty:"No hay salas activas aún",passLabel:"Contraseña:",regionLabel:"Selecciona tu región:",supTitle:"Soporte técnico",supText:"Si la página falla, contacta al administrador:",supCall:"Llamar",passPH:"Contraseña de la sala",pvpPH:"Ej: 123456789",compPH:"Ej: 987654321",vv2PH:"Ej: 456789123"},
+  en:{sub:"Custom rooms platform",compTab:"Competitive",compBadge:"Competitive",roomId:"Room ID",pass:"Password (optional)",send:"Send",active:"Active rooms",empty:"No active rooms yet",passLabel:"Password:",regionLabel:"Select your region:",supTitle:"Technical support",supText:"If the page goes down, contact the admin:",supCall:"Call",passPH:"Room password",pvpPH:"e.g. 123456789",compPH:"e.g. 987654321",vv2PH:"e.g. 456789123"},
+  pt:{sub:"Plataforma de salas personalizadas",compTab:"Competitivo",compBadge:"Competitivo",roomId:"ID da sala",pass:"Senha (opcional)",send:"Enviar",active:"Salas ativas",empty:"Nenhuma sala ativa ainda",passLabel:"Senha:",regionLabel:"Selecione sua região:",supTitle:"Suporte técnico",supText:"Se a página cair, entre em contato com o admin:",supCall:"Ligar",passPH:"Senha da sala",pvpPH:"Ex: 123456789",compPH:"Ex: 987654321",vv2PH:"Ex: 456789123"}
+};
+let lang = 'es';
+const rooms = {pvp:[],comp:[],vv2:[]};
+const selectedRegion = {pvp:'br',comp:'br',vv2:'br'};
+
+function buildRegionBars() {
+  ['pvp','comp','vv2'].forEach(type => {
+    const bar = document.getElementById(type+'-regions');
+    bar.innerHTML = REGIONS[lang].map(r => `<button class="region-btn ${selectedRegion[type]===r.key?'active':''}" onclick="selectRegion('${type}','${r.key}',event)">${r.flag} ${r.label}</button>`).join('');
+  });
+}
+function selectRegion(type,key,e){selectedRegion[type]=key;buildRegionBars();}
+function setLang(l,e){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  if(e) e.target.classList.add('active');
+  const t=T[l];
+  document.getElementById('hdr-sub').textContent=t.sub;
+  document.getElementById('tab-comp-label').textContent=t.compTab;
+  document.getElementById('badge-comp').textContent=t.compBadge;
+  ['pvp','comp','vv2'].forEach(type=>{
+    document.getElementById('lbl-'+type+'-id').textContent=t.roomId;
+    document.getElementById('lbl-'+type+'-pass').textContent=t.pass;
+    document.getElementById('btn-'+type).textContent=t.send;
+    document.getElementById('lbl-active-'+type).textContent=t.active;
+    document.getElementById('lbl-'+type+'-region').textContent=t.regionLabel;
+    document.getElementById(type+'-id').placeholder=t[type+'PH'];
+    document.getElementById(type+'-pass').placeholder=t.passPH;
+  });
+  document.getElementById('sup-title').textContent=t.supTitle;
+  document.getElementById('sup-text').textContent=t.supText;
+  document.getElementById('sup-call').textContent=t.supCall;
+  buildRegionBars();
+  ['pvp','comp','vv2'].forEach(renderList);
+}
+function switchTab(tab,e){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  if(e) e.target.closest('.tab-btn').classList.add('active');
+}
+function addRoom(type){
+  const idInput=document.getElementById(type+'-id');
+  const passInput=document.getElementById(type+'-pass');
+  const id=idInput.value.trim();
+  if(!id){idInput.focus();return;}
+  const now=new Date();
+  const time=now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const date=now.toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'});
+  rooms[type].unshift({id,pass:passInput.value.trim(),time,date,regionKey:selectedRegion[type],uid:Date.now()});
+  idInput.value='';passInput.value='';
+  renderList(type);
+}
+function deleteRoom(type,uid){rooms[type]=rooms[type].filter(r=>r.uid!==uid);renderList(type);}
+function getRegionLabel(key){const r=REGIONS[lang].find(x=>x.key===key);return r?r.flag+' '+r.label:key;}
+function renderList(type){
+  const t=T[lang];
+  const container=document.getElementById(type+'-list');
+  if(rooms[type].length===0){container.innerHTML='<div class="empty-state">'+t.empty+'</div>';return;}
+  container.innerHTML=rooms[type].map(r=>`<div class="room-card"><div class="room-left"><div class="room-id">${r.id}</div>${r.pass?`<div class="room-pass">${t.passLabel} ${r.pass}</div>`:''}<span class="room-region-tag">${getRegionLabel(r.regionKey)}</span></div><div class="room-time">${r.date}<br>${r.time}</div><button class="del-btn" onclick="deleteRoom('${type}',${r.uid})">&#10005;</button></div>`).join('');
+}
+document.querySelectorAll('input').forEach(inp=>{
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){const type=inp.id.split('-')[0];if(['pvp','comp','vv2'].includes(type))addRoom(type);}});
+});
+
+fetch('/mnt/user-data/uploads/IMG_2222.jpeg').then(r=>r.blob()).then(blob=>{
+  const reader=new FileReader();
+  reader.onload=()=>{document.getElementById('ff-bg').style.backgroundImage='url('+reader.result+')';};
+  reader.readAsDataURL(blob);
+}).catch(()=>{
+  document.getElementById('ff-bg').style.background='linear-gradient(135deg,#1a0000 0%,#3d0000 50%,#1a0000 100%)';
+});
+
+buildRegionBars();
+['pvp','comp','vv2'].forEach(renderList);
+</script>
